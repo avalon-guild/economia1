@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel de Guias - Ragnarok Classic</title>
+    <!-- Fontes e Ícones -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Variáveis de Cores (Unificação das duas paletas) */
+        :root {
+            --bg-color: #0b0c10;
+            --card-bg: #11141a;
+            --primary-color: #f3a922; /* Dourado */
+            --secondary-color: #8a2be2; /* Roxo Avalon */
+            --text-color: #f5f6f7;
+            --text-muted: #9fa6b2;
+            --danger-color: #ff4d4d;
+            --success-color: #2ec4b6;
+            --info-color: #3a86ff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            padding-bottom: 50px;
+        }
+
+        /* Header Geral */
+        header {
+            background: linear-gradient(rgba(11, 12, 16, 0.85), rgba(11, 12, 16, 1)), url('https://images.unsplash.com/photo-1514539079130-25950c84af65?q=80&w=1920') no-repeat center center/cover;
+            padding: 50px 20px 30px 20px;
+            text-align: center;
+            border-bottom: 3px solid var(--secondary-color);
+        }
+
+        header h1 {
+            font-family: 'Cinzel', serif;
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            text-shadow: 0px 4px 10px rgba(138, 43, 226, 0.5);
+            margin-bottom: 5px;
+        }
+
+        header p {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 20px auto;
+        }
+
+        /* Menu de Abas (Tabs Navigation) */
+        .tabs-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .tab-btn {
+            background-color: #1a1f29;
+            color: var(--text-muted);
+            border: 2px solid #1f2430;
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            font-weight: bold;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tab-btn:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        .tab-btn.active {
+            background-color: var(--secondary-color);
+            color: #fff;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 15px rgba(138, 43, 226, 0.6);
+        }
+
+        /* Container de Conteúdo */
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* Controle de visibilidade das seções */
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Estilização Comum dos Cartões */
+        .section-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid #1f2430;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .section-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--secondary-color);
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 2px solid #1f2430;
+            padding-bottom: 10px;
+        }
+
+        /* Caixas de Alerta e Destaques */
+        .info-box {
+            background-color: rgba(138, 43, 226, 0.08);
+            border-left: 5px solid var(--secondary-color);
+            padding: 20px;
+            border-radius: 6px;
+            margin-bottom: 25px;
+        }
+
+        .info-box h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-family: 'Cinzel', serif;
+        }
+
+        .alert-box {
+            background-color: rgba(255, 77, 77, 0.08);
+            border-left: 5px solid var(--danger-color);
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+        }
+
+        .alert-box h4 {
+            color: var(--danger-color);
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .highlight-box {
+            background-color: rgba(46, 196, 182, 0.08);
+            border-left: 5px solid var(--success-color);
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 15px;
+        }
+
+        /* Fluxograma (Guia de 1º Dia) */
+        .flow-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .flow-step {
+            background: #1e222b;
+            border: 1px solid var(--primary-color);
+            border-radius: 8px;
+            padding: 12px 20px;
+            text-align: center;
+            width: 100%;
+            max-width: 350px;
+            font-weight: 600;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+
+        .flow-arrow {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-8px);}
+            60% {transform: translateY(-4px);}
+        }
+
+        /* Tabelas Responsivas */
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+            margin: 20px 0;
+            border-radius: 8px;
+            border: 1px solid #1f2430;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #141820;
+            min-width: 600px;
+        }
+
+        th, td {
+            padding: 14px 18px;
+            text-align: left;
+            border-bottom: 1px solid #1f2430;
+        }
+
+        th {
+            background-color: #1a1f29;
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        tr:hover {
+            background-color: #1a1f29;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Badges de Prioridade */
+        .priority-badge {
+            background-color: var(--primary-color);
+            color: #000;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .priority-badge.low {
+            background-color: #5a6270;
+            color: #fff;
+        }
+
+        .priority-badge.situational {
+            background-color: var(--info-color);
+            color: #fff;
+        }
+
+        .priority-badge.free {
+            background-color: var(--success-color);
+            color: #fff;
+        }
+
+        /* Badges Comuns */
+        .badge {
+            background-color: var(--primary-color);
+            color: #000;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        /* Vídeos / Links Externos */
+        .video-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        @media(min-width: 768px) {
+            .video-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .video-card-link {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 200px;
+            border-radius: 8px;
+            border: 1px solid #1f2430;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            text-decoration: none;
+            overflow: hidden;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .video-card-link:hover {
+            transform: scale(1.02);
+            border-color: var(--primary-color);
+        }
+
+        .play-button {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(243, 169, 34, 0.9);
+            color: #000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .video-card-link:hover .play-button {
+            transform: scale(1.1);
+            background-color: #fff;
+        }
+
+        .video-info-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: rgba(22, 25, 31, 0.9);
+            padding: 10px;
+            color: var(--text-color);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-align: center;
+            border-top: 1px solid #1f2430;
+        }
+
+        /* Listas Estilizadas */
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .styled-list li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 12px;
+        }
+
+        .styled-list li::before {
+            content: "\f00c"; /* Ícone de check */
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            color: var(--primary-color);
+            position: absolute;
+            left: 0;
+            top: 2px;
+        }
+
+        /* Rodapé Avalon */
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 30px;
+            border-top: 1px solid #1f2430;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Guild Avalon</h1>
+        <p>Acesse as estratégias de sobrevivência do guia de 1º dia e o guia de recursos da Guilda Avalon.</p>
+        
+        <!-- Botões de Controle das Abas -->
+        <div class="tabs-container">
+            <button class="tab-btn active" onclick="switchTab('dia1')">
+                <i class="fa-solid fa-calendar-day"></i> Guia de 1º Dia
+            </button>
+            <button class="tab-btn" onclick="switchTab('recursos')">
+                <i class="fa-solid fa-gem"></i> Guia de Recursos
+            </button>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <!-- CONTEÚDO: GUIA DO PRIMEIRO DIA -->
+        <div id="dia1" class="tab-content active">
+            
+            <div class="section-card">
+                <h2 class="section-title"><i class="fa-solid fa-user-slash"></i> Passo 0: Escolha da Classe Inicial</h2>
+                <div class="alert-box">
+                    <h4><i class="fa-solid fa-triangle-exclamation"></i> EVITE MERCADOR COMO PRIMEIRA CLASSE</h4>
+                    <p>Não crie um Mercador logo de cara na abertura do servidor. Além de não possuir habilidades de combate eficientes para avançar rápido pelas quests, a missão de mudança de classe é muito burocrática e leva pelo menos <strong>30 minutos</strong>.</p>
+                </div>
+                <p><strong>Dica de Ouro:</strong> Comece com uma classe de dano rápido e independente (como Arqueiro ou Mago) para acelerar as quest. Posteriormente você poderá mudar de classe facilmente.</p>
+            </div>
+
+            <div class="section-card">
+                <h2 class="section-title"><i class="fa-solid fa-route"></i> Passo a Passo: Rota de Progresso Rápido</h2>
+                <p>Siga a risca o roteiro de leveling do primeiro dia para não ficar travado sem missões:</p>
+                
+                <div class="flow-container">
+                    <div class="flow-step">
+                        <span class="badge">1º Passo</span><br>
+                        Rushar a Quest Principal até o limite (Lvl ~38) 
+                    </div>
+                    <div class="flow-arrow"><i class="fa-solid fa-circle-chevron-down"></i></div>
+                    <div class="flow-step" style="border-color: var(--danger-color);">
+                        <span class="badge" style="background-color: var(--danger-color);">2º Passo</span><br>
+                        Faça a Prova do Hino (Duas Vezes) 
+                    </div>
+                    <div class="flow-arrow"><i class="fa-solid fa-circle-chevron-down"></i></div>
+                    <div class="flow-step">
+                        <span class="badge">3º Passo</span><br>
+                        Faça a Floresta da Névoa (Uma Vez) 
+                    </div>
+                    <div class="flow-arrow"><i class="fa-solid fa-circle-chevron-down"></i></div>
+                    <div class="flow-step" style="border-color: var(--success-color);">
+                        <span class="badge" style="background-color: var(--success-color);">Retorno</span><br>
+                        Continue a Quest Principal até o CAP 
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h2 class="section-title"><i class="fa-solid fa-circle-check"></i> Missões Obrigatórias</h2>
+                <p>Faça estas missões o mais rápido possível para liberar recursos vitais do seu personagem:</p>
+                
+                <div class="video-grid">
+                    <a href="https://www.youtube.com/watch?v=uZ9szsmz5Qs" target="_blank" class="video-card-link" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.7)), url('SUA_IMAGEM_AQUI_1.jpg');">
+                        <div class="play-button">
+                            <i class="fa-solid fa-play"></i>
+                        </div>
+                        <div class="video-info-overlay">
+                            Guia Completo: Quest dos Porings
+                        </div>
+                    </a>
+
+                    <a href="https://www.youtube.com/watch?v=ytC-TxTiLt0" target="_blank" class="video-card-link" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.7)), url('SUA_IMAGEM_AQUI_2.jpg');">
+                        <div class="play-button">
+                            <i class="fa-solid fa-play"></i>
+                        </div>
+                        <div class="video-info-overlay">
+                            Coletáveis da Ilha do Eden (Funfair Isle)
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h2 class="section-title"><i class="fa-solid fa-skull"></i> Gerenciamento de Combate: CT & MA</h2>
+                <p>Durante o seu tempo de <strong>CT (Combat Time)</strong> e <strong>MA (Monster Annihilation)</strong>, evite o farm automático sem propósito.</p>
+                <div class="highlight-box">
+                    <p><strong>Foco Total em Cartas:</strong> Dê prioridade absoluta para gastar seu tempo nos mapas dos monstros que dropam as cartas de maior importância para a build final da sua classe.</p>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h2 class="section-title"><i class="fa-solid fa-paw"></i> Sistema de Pets</h2>
+                <p>No início, quantidade importa mais do que qualidade evolutiva:</p>
+                <ul class="styled-list">
+                    <li><strong>Desbloqueie todos:</strong> Habilite todas as opções de pets antes de começar a focar recursos no upgrade de apenas um.</li>
+                </ul>
+                
+                <div class="highlight-box" style="border-left-color: var(--success-color);">
+                    <p style="color: var(--success-color); font-weight: bold;"><i class="fa-solid fa-mug-hot"></i> Dica de Ouro: Pet Teacup (Xícara de Chá) </p>
+                    <p>Este pet garante <strong>mana infinita</strong> durante as sessões de farm. Para classes dependentes de habilidades constantes, o Teacup é indispensável para iniciar a jornada.</p>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h2 class="section-title"><i class="fa-solid fa-handshake"></i> Pontos de Ajuda & Prazos</h2>
+                <p>Os pontos de ajuda são reiniciados semanalmente toda <strong>Segunda-feira às 6h da manhã</strong>. Como o servidor abre em uma Quinta-feira (Dia 23), nossa primeira semana será mais curta!</p>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tipo de Limite</th>
+                                <th>Quantidade Máxima</th>
+                                <th>Contexto no Servidor</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Limite Diário</strong></td>
+                                <td>1.000 Pontos </td>
+                                <td>Máximo que você consegue por dia.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Limite Semanal Padrão</strong></td>
+                                <td>5.000 Pontos </td>
+                                <td>Em semanas normais de 7 dias.</td>
+                            </tr>
+                            <tr style="background-color: rgba(243, 169, 34, 0.1);">
+                                <td><strong style="color: var(--primary-color);">1ª Semana (Curta)</strong></td>
+                                <td style="color: var(--primary-color); font-weight: bold;">4.000 Pontos </td>
+                                <td>Prazo de Quinta a Domingo.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h2 class="section-title"><i class="fa-solid fa-trophy"></i> Alerta Geral: Eventos de MVP</h2>
+                <div class="highlight-box" style="background-color: rgba(46, 196, 182, 0.08); border-left-color: var(--success-color);">
+                    <p>Fique sempre atento aos anúncios do jogo. Se o servidor estiver derrotando um **MVP pela primeira vez**, corra e participe!</p>
+                    <p style="margin-top: 10px; font-size: 0.95rem; color: #ced4da;">Existe uma recompensa valiosa pela primeira eliminação de cada chefe de mapa. <strong>Você não precisa dar o maior dano: basta acertar um único golpe (dar um "tapinha") no MVP</strong> para garantir a sua premiação global.</p>
+                </div>
+            </div>
+
+            <div class="section-card" style="border: 2px solid var(--danger-color);">
+                <h2 class="section-title" style="color: var(--danger-color); border-bottom-color: var(--danger-color);"><i class="fa-solid fa-circle-exclamation"></i> ALERTA ESTRATÉGICO DE FIM DE SEMANA </h2>
+                <p><strong>NÃO faça todas as atividades e conteúdos semanais no início de cada semana!</strong> </p>
+                <p style="margin-top: 10px; color: var(--text-muted);">No meio ou final de semana, pode ser implementado <strong>eventos especiais</strong> que multiplicam as recompensas de primeira conclusão. Quem gasta tudo ansiosamente na quinta-feira acaba perdendo o bônus desses eventos futuros. Segure suas entradas!</p>
+            </div>
+
+        </div>
+
+        <!-- CONTEÚDO: GUIA DE RECURSOS -->
+        <div id="recursos" class="tab-content">
+            
+            <div class="section-card">
+                <h2 class="section-title"><i class="fa-solid fa-book-open"></i> Como Usar Este Guia</h2>
+                <div class="info-box">
+                    <h3>A Regra de Ouro</h3>
+                    <p>Cada loja do jogo possui itens com limite de compra semanal e preços específicos na respectiva moeda . A ordem indicada na coluna de <strong>Prioridade</strong> dita como você deve gastar seus recursos . Gaste item por item, até sua moeda acabar .</p>
+                    <p style="margin-top: 10px;">Como na maioria das semanas não acumulamos recursos suficientes para esgotar todos os estoques, essa ordem garante que você compre sempre o que trará maior retorno de força ao seu personagem e à guilda !</p>
+                </div>
+                <ul class="styled-list">
+                    <li><strong>Não gasta nada:</strong> Fontes exclusivas de ganho de recursos.</li>
+                    <li><strong>Situacional:</strong> Itens que só devem ser comprados sob necessidades imediatas e pontuais.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h2 class="section-title"><i class="fa-solid fa-coins"></i> 1. Como Ganhar Gold (Passes e Diárias)</h2>
+                <p>Antes de definir como gastar, planeje de onde vem a sua renda de Gold:</p>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Fonte</th>
+                                <th>Ganho ao Ativar/Vender</th>
+                                <th>Ganho Recorrente</th>
+                                <th>Prioridade</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Radiant Pass (30 dias)</strong></td>
+                                <td>15.000 Gold (ativação)</td>
+                                <td>1.000 / dia (7.000 / semana)</td>
+                                <td><span class="priority-badge">1</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Bounty Pass (7 dias)</strong></td>
+                                <td>9.000 Gold (ativação)</td>
+                                <td>700 / dia (4.900 / semana)</td>
+                                <td><span class="priority-badge">2</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Venda de Bounty Pass</strong></td>
+                                <td>10.000 cada venda (Até 5x/semana)</td>
+                                <td>-</td>
+                                <td><span class="priority-badge">3</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Diárias</strong></td>
+                                <td>-</td>
+                                <td>600 / dia (4.200 / semana)</td>
+                                <td><span class="priority-badge free">Não Gasta</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Freya</strong></td>
+                                <td>-</td>
+                                <td>510 / semana</td>
+                                <td><span class="priority-badge free">Não Gasta</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                    <p><strong>Total de Gold ganho por semana: 16.610</strong> (Ativando Radiant Pass + Bounty Pass + diárias + Freya).</p> <br>
+
+                <div class="highlight-box">
+                    <p style="margin-top: 5px; font-size: 0.95rem; color: #ced4da;">Prioridade 1 e 2: ative sempre o Radiant Pass e o Bounty Pass primeiro — eles rendem muito mais Gold por diária do que qualquer outra fonte. Vender o Bounty Pass (prioridade 3) é uma forma extra de Gold, disponível até 5 vezes por semana.</p>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h2 class="section-title"><i class="fa-solid fa-store"></i> 2. Gold Shop (Moeda: Gold Coin)</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>Limite Semanal</th>
+                                <th>Preço</th>
+                                <th>Total p/ Maximizar</th>
+                                <th>Prioridade</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>Pena Light/Dark</strong></td><td>50</td><td>100</td><td>5.000</td><td><span class="priority-badge">1</span></td></tr>
+                            <tr><td><strong>Pena Time/Space</strong></td><td>45</td><td>60</td><td>2.700</td><td><span class="priority-badge">2</span></td></tr>
+                            <tr><td><strong>Fame Box (Início)</strong></td><td>Sem limite</td><td>100</td><td>Sem limite</td><td><span class="priority-badge">3</span></td></tr>
+                            <tr><td><strong>Heart of Valor</strong></td><td>100</td><td>10</td><td>1.000</td><td><span class="priority-badge">4</span></td></tr>
+                            <tr><td><strong>Pena Day/Night</strong></td><td>30</td><td>30</td><td>900</td><td><span class="priority-badge">5</span></td></tr>
+                            <tr><td><strong>Moeda Pet</strong></td><td>100</td><td>10</td><td>1.000</td><td><span class="priority-badge">6</span></td></tr>
+                            <tr><td><strong>Pena Roxa</strong></td><td>450</td><td>25</td><td>11.250</td><td><span class="priority-badge">7</span></td></tr>
+                            <tr><td><strong>Moeda Roxa</strong></td><td>400</td><td>8</td><td>3.200</td><td><span class="priority-badge">8</span></td></tr>
+                            <tr><td><strong>Frag Roxo</strong></td><td>30</td><td>100</td><td>3.000</td><td><span class="priority-badge">9</span></td></tr>
+                            <tr><td><strong>Frag Azul</strong></td><td>200</td><td>2</td><td>400</td><td><span class="priority-badge">10</span></td></tr>
+                            <tr><td><strong>Fame Box (Nível Alto)</strong></td><td>Sem limite</td><td>100</td><td>Sem limite</td><td><span class="priority-badge low">11</span></td></tr>
+                            <tr><td><strong>Mora</strong></td><td>5.000</td><td>5</td><td>25.000</td><td><span class="priority-badge low">Especial</span></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                    <p><strong>Custo total para maximizar tudo: 53.450 Gold Coin/semana.</strong></p> <br>
+
+                <div class="alert-box">
+                    <h4><i class="fa-solid fa-triangle-exclamation"></i> ATENÇÃO COM AS REGRAS DO GOLD SHOP:</h4>
+                    <p style="margin-top: 5px;"><strong>Fame Box:</strong> Compre até chegar em um bom nível (Prioridade 3). Assim que atingir essa meta, ela passa a ter prioridade baixa (Prioridade 11).</p>
+                    <p style="margin-top: 5px;"><strong>Mora (Última Prioridade):</strong> Só vale a pena comprar quando você já tiver fechado as prioridades 1 a 11 ou possuir medalhas de nível bem alto! Gastar ouro em Mora precocemente atrasa o desenvolvimento geral de itens mais importantes.</p>
+                    <p style="margin-top: 5px;"><strong>Leilão de Clã:</strong> Guarde sempre uma reserva de Gold Coin livre para investir no leilão da guilda; nunca zere seus recursos unicamente no shop.</p>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h2 class="section-title"><i class="fa-solid fa-sack-dollar"></i> 3. Zeny Shop (Moeda: Zeny)</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>Limite Semanal</th>
+                                <th>Preço</th>
+                                <th>Total p/ Maximizar</th>
+                                <th>Prioridade</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>Heart of Valor</strong></td><td>100</td><td>1.000</td><td>100.000</td><td><span class="priority-badge">1</span></td></tr>
+                            <tr><td><strong>Mora</strong></td><td>1.000</td><td>500</td><td>500.000</td><td><span class="priority-badge">2</span></td></tr>
+                            <tr><td><strong>Star Diamond</strong></td><td>60</td><td>500</td><td>30.000</td><td><span class="priority-badge">3</span></td></tr>
+                            <tr><td><strong>Starlight Silk</strong></td><td>80</td><td>500</td><td>40.000</td><td><span class="priority-badge">4</span></td></tr>
+                            <tr><td><strong>Pena Roxa</strong></td><td>50</td><td>2.500</td><td>125.000</td><td><span class="priority-badge">5</span></td></tr>
+                            <tr><td><strong>Epic Card Fragment</strong></td><td>6</td><td>50.000</td><td>300.000</td><td><span class="priority-badge">6</span></td></tr>
+                            <tr><td><strong>Oridecon</strong></td><td>100</td><td>1.000</td><td>100.000</td><td><span class="priority-badge">7</span></td></tr>
+                            <tr><td><strong>Elunium</strong></td><td>100</td><td>1.000</td><td>100.000</td><td><span class="priority-badge">8</span></td></tr>
+                            <tr><td><strong>Super Cookie</strong></td><td>100</td><td>2.000</td><td>200.000</td><td><span class="priority-badge">9</span></td></tr>
+                            <tr><td><strong>Ygg</strong></td><td>50</td><td>2.500</td><td>125.000</td><td><span class="priority-badge">10</span></td></tr>
+                            <tr><td><strong>Rare Card Fragment</strong></td><td>20</td><td>2.000</td><td>40.000</td><td><span class="priority-badge">11</span></td></tr>
+                            <tr><td><strong>Speedy Candy</strong></td><td>20</td><td>2.000</td><td>40.000</td><td><span class="priority-badge">12</span></td></tr>
+                            <tr style="background-color: rgba(255, 77, 77, 0.05);">
+                                <td><strong>Bloody Branch (Galho Sangrento)</strong></td>
+                                <td>35</td>
+                                <td>-</td>
+                                <td>-</td>
+                                <td><span class="priority-badge situational">Apenas Alts</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                    <p><strong>Custo total para maximizar tudo (exceto Galho): 1.700.000 Zeny/semana.</strong></p> <br>
+
+                <div class="alert-box" style="border-left-color: var(--info-color);">
+                    <h4 style="color: var(--info-color);"><i class="fa-solid fa-code-branch"></i> REGRA CRUCIAL: GALHO SANGRENTO (BLOODY BRANCH)</h4>
+                    
+                    <p style="margin-top: 10px;"><strong>NUNCA compre Galhos Sangrentos no seu personagem principal (Main)!</strong> Adquira-os estritamente com os Zenys acumulados em suas contas secundárias (Alts).</p>
+                    <p style="margin-top: 5px;"><strong>Estratégia do Mapa VIP:</strong> Usar o Mapa VIP para caçar mini-bosses não gera Zeny extra para o Alt. O grande trunfo é que, ao fazer a caça direta no Mapa VIP, você economiza Zeny no Main ao eliminar a necessidade de comprar Galhos para invoca-los.</p>
+                    <p style="margin-top: 5px;"><strong>Reserva de Guilda:</strong> Guarde os Galhos Sangrentos comprados nos Alts para os eventos oficiais de MR da guilda. Não use-os de forma avulsa!</p>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h2 class="section-title"><i class="fa-solid fa-users"></i> 4. Guild Shop (Moeda: Guild Contribution)</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>Limite Semanal</th>
+                                <th>Preço</th>
+                                <th>Total p/ Maximizar</th>
+                                <th>Prioridade</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>Guild Token</strong></td><td>1</td><td>2.500</td><td>2.500</td><td><span class="priority-badge">1</span></td></tr>
+                            <tr><td><strong>Pena Light/Dark</strong></td><td>10</td><td>1.000</td><td>10.000</td><td><span class="priority-badge">2</span></td></tr>
+                            <tr><td><strong>Heart of Valor</strong></td><td>100</td><td>100</td><td>10.000</td><td><span class="priority-badge">3</span></td></tr>
+                            <tr><td><strong>Pena Time/Space</strong></td><td>10</td><td>600</td><td>6.000</td><td><span class="priority-badge">4</span></td></tr>
+                            <tr><td><strong>Moeda Roxa</strong></td><td>200</td><td>80</td><td>16.000</td><td><span class="priority-badge">5</span></td></tr>
+                            <tr><td><strong>Moeda Azul</strong></td><td>150</td><td>35</td><td>5.250</td><td><span class="priority-badge">5</span></td></tr>
+                            <tr><td><strong>Star Diamond</strong></td><td>60</td><td>50</td><td>3.000</td><td><span class="priority-badge">6</span></td></tr>
+                            <tr><td><strong>Starlight Silk</strong></td><td>80</td><td>50</td><td>4.000</td><td><span class="priority-badge">7</span></td></tr>
+                            <tr><td><strong>Pena Day/Night</strong></td><td>10</td><td>300</td><td>3.000</td><td><span class="priority-badge">8</span></td></tr>
+                            <tr><td><strong>Pena Roxa</strong></td><td>50</td><td>250</td><td>12.500</td><td><span class="priority-badge">9</span></td></tr>
+                            <tr><td><strong>Mora</strong></td><td>500</td><td>50</td><td>25.000</td><td><span class="priority-badge">10</span></td></tr>
+                            <tr><td><strong>Pena Laranja</strong></td><td>10</td><td>800</td><td>8.000</td><td><span class="priority-badge">11</span></td></tr>
+                            <tr><td><strong>Super Cookie</strong></td><td>50</td><td>200</td><td>10.000</td><td><span class="priority-badge">12</span></td></tr>
+                            <tr><td><strong>Oridecon</strong></td><td>50</td><td>100</td><td>5.000</td><td><span class="priority-badge">13</span></td></tr>
+                            <tr><td><strong>Elunium</strong></td><td>50</td><td>100</td><td>5.000</td><td><span class="priority-badge">14</span></td></tr>
+                            <tr><td><strong>Ygg</strong></td><td>5</td><td>250</td><td>1.250</td><td><span class="priority-badge">15</span></td></tr>
+                            <tr><td><strong>Eden Coin</strong></td><td>10</td><td>2.000</td><td>20.000</td><td><span class="priority-badge">16</span></td></tr>
+                            <tr style="background-color: rgba(58, 134, 255, 0.05);">
+                                <td><strong>Illusion: Hydra</strong></td>
+                                <td>1</td>
+                                <td>10.000</td>
+                                <td>10.000</td>
+                                <td><span class="priority-badge situational">Situacional</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p style="font-size: 0.9rem; color: var(--text-muted);">
+                    * Nota: <strong>Moeda Roxa</strong> e <strong>Moeda Azul</strong> compartilham a mesma prioridade (5). <br>
+                    * <strong>Illusion: Hydra</strong> é situacional — só compre se ainda não tiver essa Illusion específica ou precisar dela pra alguma build.
+                </p>
+            </div>
+
+            <div class="section-card">
+                <h2 class="section-title"><i class="fa-solid fa-hands-holding-circle"></i> 5. Union Shop (Moeda: Union)</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>Limite Semanal</th>
+                                <th>Preço</th>
+                                <th>Total p/ Maximizar</th>
+                                <th>Prioridade</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>Moeda Roxa</strong></td><td>50</td><td>50</td><td>2.500</td><td><span class="priority-badge">1</span></td></tr>
+                            <tr><td><strong>Moeda Azul</strong></td><td>90</td><td>20</td><td>1.800</td><td><span class="priority-badge">2</span></td></tr>
+                            <tr><td><strong>Pena Day/Night</strong></td><td>10</td><td>150</td><td>1.500</td><td><span class="priority-badge">3</span></td></tr>
+                            <tr><td><strong>Pena Roxa</strong></td><td>20</td><td>250</td><td>5.000</td><td><span class="priority-badge">4</span></td></tr>
+                            <tr><td><strong>Mora</strong></td><td>200</td><td>50</td><td>10.000</td><td><span class="priority-badge">5</span></td></tr>
+                            <tr><td><strong>Pena Laranja</strong></td><td>10</td><td>800</td><td>8.000</td><td><span class="priority-badge">6</span></td></tr>
+                            <tr><td><strong>Eden Coin</strong></td><td>30</td><td>75</td><td>2.250</td><td><span class="priority-badge">7</span></td></tr>
+                            <tr><td><strong>Illusion: SW</strong></td><td>1</td><td>4.000</td><td>4.000</td><td><span class="priority-badge">8</span></td></tr>
+                            <tr style="background-color: rgba(58, 134, 255, 0.05);">
+                                <td><strong>Illusion: Mino</strong></td>
+                                <td>1</td>
+                                <td>4.000</td>
+                                <td>4.000</td>
+                                <td><span class="priority-badge situational">Situacional</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p style="font-size: 0.9rem; color: var(--text-muted);">
+                    <strong>Custo total para maximizar tudo: 31.050 Union/semana.</strong> <br>
+                    <strong>Illusion: Mino é situacional, igual a Illusion: Hydra do Guild Shop — só compre se precisar dela especificamente.</strong> 
+                </p>
+            </div>
+
+            <div class="section-card">
+                <h2 class="section-title"><i class="fa-solid fa-dice"></i> 6. Wager Shop (Moeda: Wager Token)</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>Limite Semanal</th>
+                                <th>Preço</th>
+                                <th>Total p/ Maximizar</th>
+                                <th>Prioridade </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>Pena Light/Dark</strong></td><td>10</td><td>1.000</td><td>10.000</td><td><span class="priority-badge">1</span></td></tr>
+                            <tr><td><strong>Heart of Valor</strong></td><td>100</td><td>100</td><td>10.000</td><td><span class="priority-badge">2</span></td></tr>
+                            <tr><td><strong>Pena Time/Space</strong></td><td>10</td><td>600</td><td>6.000</td><td><span class="priority-badge">3</span></td></tr>
+                            <tr><td><strong>Moeda Roxa</strong></td><td>100</td><td>80</td><td>8.000</td><td><span class="priority-badge">4</span></td></tr>
+                            <tr><td><strong>Pena Day/Night</strong></td><td>20</td><td>300</td><td>6.000</td><td><span class="priority-badge">5</span></td></tr>
+                            <tr><td><strong>Pena Roxa</strong></td><td>50</td><td>250</td><td>12.500</td><td><span class="priority-badge">6</span></td></tr>
+                            <tr><td><strong>Mora</strong></td><td>1.000</td><td>50</td><td>50.000</td><td><span class="priority-badge">7</span></td></tr>
+                            <tr><td><strong>Wild Kiwi</strong></td><td>50</td><td>200</td><td>10.000</td><td><span class="priority-badge">8</span></td></tr>
+                            <tr><td><strong>Super Cookie</strong></td><td>50</td><td>200</td><td>10.000</td><td><span class="priority-badge">9</span></td></tr>
+                            <tr><td><strong>Oridecon</strong></td><td>50</td><td>100</td><td>5.000</td><td><span class="priority-badge">10</span></td></tr>
+                            <tr><td><strong>Elunium</strong></td><td>50</td><td>100</td><td>5.000</td><td><span class="priority-badge">11</span></td></tr>
+                            <tr><td><strong>Fame Box</strong></td><td>10</td><td>1.000</td><td>10.000</td><td><span class="priority-badge">12</span></td></tr>
+                            <tr><td><strong>Eden Coin</strong></td><td>10</td><td>2.000</td><td>20.000</td><td><span class="priority-badge">13</span></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p style="font-size: 0.9rem; color: var(--text-muted);">
+                    <strong>Custo total para maximizar tudo: 162.500 Wager Token/semana.</strong>
+                </p>
+            </div>
+
+            <div class="section-card" style="border: 1px solid var(--primary-color);">
+                <h2 class="section-title" style="color: var(--primary-color); border-bottom-color: var(--primary-color);"><i class="fa-solid fa-scroll"></i> Resumo Rápido</h2>
+                <p style="margin-bottom: 15px; font-size: 0.95rem;">Essa ordem de prioridade tende a ser mais assertiva no começo da sua jornada. Com o passar dos dias — conforme seu personagem evolui e suas necessidades mudam — a prioridade fica cada vez mais situacional. Aprenda como funcionam as mecânicas de cada shop pra definir <strong>A SUA MELHOR FORMA</strong> de gastar os recursos, em vez de seguir a lista às cegas pra sempre.
+</p>
+                <ul class="styled-list">
+                    <li><strong>Gold Certo:</strong> Ative Radiant Pass e Bounty Pass toda semana — é a maior fonte de Gold, de longe.</li>
+                    <li><strong>Gold Shop:</strong> No Gold Shop, deixe o Mora por último: só compre quando as prioridades 1–11 já estiverem fechadas.</li>
+                    <li><strong>Zeny Shop:</strong> No Zeny Shop, nunca compre Bloody Branch no personagem Main — sempre pelos Alts</li>
+                    <li><strong>VIP Map:</strong> Use o Mapa VIP pra farmar mini-boss diretamente — assim você não precisa comprar Bloody Branch no Main pra isso, economizando Zeny por consequência. Os Galhos comprados com Zeny dos Alts ficam reservados pros eventos de MR da guilda.</li>
+                    <li><strong>Itens "Situacional":</strong> <strong>Illusion: Hydra, Illusion: Mino</strong> só valem a pena se você realmente precisar deles agora.
+</li>
+                </ul>
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer>
+        <p>Desenvolvido para uso estratégico de todos os guerreiros da <strong>Guilda Avalon</strong>.</p>
+        <p style="font-size: 0.8rem; margin-top: 10px; color: #5a6270;">Em caso de quaisquer dúvidas, entre em contato diretamente com a staff.</p>
+    </footer>
+
+    <!-- Script Simples para Alternar Abas -->
+    <script>
+    // Função para alternar abas
+    function switchTab(tabId) {
+        const contents = document.querySelectorAll('.tab-content');
+        contents.forEach(content => content.classList.remove('active'));
+
+        const buttons = document.querySelectorAll('.tab-btn');
+        buttons.forEach(btn => btn.classList.remove('active'));
+
+        document.getElementById(tabId).classList.add('active');
+
+        const currentButton = Array.from(buttons).find(btn => btn.getAttribute('onclick').includes(tabId));
+        if (currentButton) {
+            currentButton.classList.add('active');
+        }
+    }
+
+    // Lógica do Pop-up "Antiespião"
+    document.addEventListener("DOMContentLoaded", function() {
+        // Criando a estrutura do Pop-up via JS para não poluir o HTML
+        const popupHTML = `
+            <div id="spy-popup" style="
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(11, 12, 16, 0.95);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                z-index: 9999;
+                padding: 20px;
+                backdrop-filter: blur(8px);
+            ">
+                <div style="
+                    background-color: #11141a;
+                    border: 3px solid #ff4d4d;
+                    border-radius: 12px;
+                    max-width: 500px;
+                    width: 100%;
+                    padding: 30px;
+                    text-align: center;
+                    box-shadow: 0 0 30px rgba(255, 77, 77, 0.4);
+                    animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+                ">
+                    <div style="font-size: 3rem; color: #ff4d4d; margin-bottom: 15px;">
+                        <i class="fa-solid fa-user-secret"></i>
+                    </div>
+                    <h2 style="font-family: 'Cinzel', serif; color: #ff4d4d; margin-bottom: 15px; font-size: 1.8rem; text-transform: uppercase; letter-spacing: 1px;">
+                        ALERTA DE INVASÃO!
+                    </h2>
+                    <p style="color: #f5f6f7; font-size: 1.05rem; margin-bottom: 20px; line-height: 1.6;">
+                        Opa, peraí... Tem cheiro de <strong>rato de esgoto</strong> por aqui. 🐀<br><br>
+                        Se você é de outra guilda e veio aqui tentar roubar nosso guia de 1º dia e nossas planilhas de gastos porque sua Staff é incapaz de planejar o próprio progresso: <strong>saia logo daqui desgraça</strong>. 
+                    </p>
+                    <p style="color: #9fa6b2; font-size: 0.9rem; margin-bottom: 25px; border-top: 1px solid #1f2430; padding-top: 15px;">
+                        <em>*Se você for um membro honrado da <strong>Avalon</strong>, pode ignorar esse aviso e clicar abaixo para acessar o painel.</em>
+                    </p>
+                    <button id="close-popup-btn" style="
+                        background-color: #ff4d4d;
+                        color: #fff;
+                        border: none;
+                        font-family: 'Cinzel', serif;
+                        font-size: 1.1rem;
+                        font-weight: bold;
+                        padding: 12px 30px;
+                        border-radius: 6px;
+                        cursor: pointer;
+                        transition: all 0.2s ease;
+                        width: 100%;
+                        text-transform: uppercase;
+                        box-shadow: 0 4px 10px rgba(255, 77, 77, 0.3);
+                    ">
+                        Sou da Avalon, me deixe passar. Reconheço este como o melhor e mais forte clã do Classic!!
+                    </button>
+                </div>
+            </div>
+
+            <style>
+                @keyframes popIn {
+                    from { transform: scale(0.8); opacity: 0; }
+                    to { transform: scale(1); opacity: 1; }
+                }
+                #close-popup-btn:hover {
+                    background-color: #ff3333;
+                    transform: translateY(-2px);
+                    box-shadow: 0 6px 15px rgba(255, 77, 77, 0.5);
+                }
+                #close-popup-btn:active {
+                    transform: translateY(0);
+                }
+            </style>
+        `;
+
+        // Injeta o pop-up no final do body
+        document.body.insertAdjacentHTML('beforeend', popupHTML);
+
+        // Ação para fechar o pop-up ao clicar no botão
+        document.getElementById('close-popup-btn').addEventListener('click', function() {
+            const popup = document.getElementById('spy-popup');
+            popup.style.transition = 'opacity 0.3s ease';
+            popup.style.opacity = '0';
+            setTimeout(() => {
+                popup.remove();
+            }, 300);
+        });
+    });
+    </script>
+
+</body>
+</html>
